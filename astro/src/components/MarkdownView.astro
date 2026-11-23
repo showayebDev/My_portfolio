@@ -11,6 +11,12 @@ const { html } = Astro.props;
 </div>
 
 <script is:inline data-astro-rerun>
+  // Ensure all links inside the documentation box open in a new tab
+  document.querySelectorAll('.markdown-body a').forEach((link) => {
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener noreferrer');
+  });
+
   document.querySelectorAll('.markdown-body pre > code').forEach((block) => {
     const wrapper = block.parentElement;
     if (!wrapper || wrapper.querySelector('.markdown-copy-btn')) return;

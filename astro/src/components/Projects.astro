@@ -5,109 +5,87 @@ interface Props {
 
 const { projectData = [] } = Astro.props;
 
-const tapeColors = [
-  "washi-tape-amber",
-  "washi-tape-sage",
-  "washi-tape-cyan",
-  "washi-tape-coral",
-  "washi-tape-lavender",
-  "washi-tape-rose",
-];
-
 const publishedProjects = projectData.filter((p) => p._status !== "draft");
 ---
 
-<section class="collage-card p-6 sm:p-7 relative overflow-visible anim-fade-up anim-delay-150" id="project">
-  <!-- Top Washi Tape -->
-  <div class="washi-tape washi-tape-center washi-tape-coral"></div>
-
+<section class="clean-card p-6 sm:p-7 anim-fade-up anim-delay-150" id="project">
   <!-- Section Header -->
-  <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-3 border-b-2 border-dashed border-[var(--border-subtle)]">
+  <div class="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border-subtle)]">
     <div class="flex items-center gap-2.5">
-      <span class="dymo-label">
-        ✦ PROJECTS ✦
-      </span>
-      <span class="collage-handwritten text-xl font-bold text-[var(--link-color)] -rotate-1 hidden sm:inline">
-        Selected Works
-      </span>
+      <h2 class="text-lg font-bold text-[var(--text-color)] tracking-tight">
+        Featured Projects
+      </h2>
     </div>
     <a
       href="/project"
-      class="postage-stamp bg-[var(--card-kraft-color)] hover:bg-[var(--card-bg-color)] border-dashed border-[var(--border-color)] text-xs font-bold uppercase tracking-wider text-[var(--link-color)] transition-transform hover:scale-105"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--secondary-text-color)] hover:text-[var(--text-color)] bg-[var(--card-raised-color)] hover:bg-[var(--card-bg-color)] border border-[var(--border-color)] transition-colors"
     >
-      🎟️ VIEW ARCHIVE →
+      <span>View all</span>
+      <span aria-hidden="true">→</span>
     </a>
   </div>
 
   <!-- Projects Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     {publishedProjects.map((project, idx) => {
       const slug = project.slug || project.name;
       const transitionSlug = (slug || `project-${idx}`).replace(/[^a-zA-Z0-9_-]/g, '-');
       const imgSrc = (typeof project.image === "object" && project.image?.url)
         ? project.image.url
         : project.imageUrl || project.img || null;
-      const tapeColor = tapeColors[idx % tapeColors.length];
 
       return (
         <a
           href={`/project/${slug}`}
           class="block group"
         >
-          <div class="p-4 bg-[var(--card-note-color)] hover:bg-[var(--card-kraft-color)] border border-[var(--border-color)] rounded-xl transition-all duration-250 cursor-pointer shadow-sm relative overflow-visible hover:-translate-y-1.5 hover:shadow-md">
-            <!-- Decorative Corner Tape -->
-            <div
-              class={`washi-tape ${tapeColor} !w-[55px] !h-[14px] !top-[-7px] !right-[12px] !transform !rotate-3`}
-            ></div>
-
+          <div class="p-4 bg-[var(--card-raised-color)] hover:bg-[var(--card-bg-color)] border border-[var(--border-color)] rounded-xl transition-colors duration-150 cursor-pointer">
             <div class="flex items-center gap-3.5">
-              <!-- Mini Polaroid Photo Frame -->
-              <div class="w-16 h-16 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--card-bg-color)] p-1 shrink-0 shadow-sm relative group-hover:scale-105 group-hover:-rotate-2 transition-transform">
+              <!-- Media Thumbnail -->
+              <div class="w-14 h-14 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--card-bg-color)] p-1 shrink-0 flex items-center justify-center">
                 {imgSrc ? (
                   <img
                     src={imgSrc}
                     alt={project.title}
-                    width="64"
-                    height="64"
+                    width="56"
+                    height="56"
                     class="w-full h-full object-contain rounded"
                     loading="lazy"
                     transition:name={`project-image-${transitionSlug}`}
                   />
                 ) : (
-                  <div class="w-full h-full flex items-center justify-center text-xl bg-[var(--card-kraft-color)]">
-                    🎨
-                  </div>
+                  <svg class="w-6 h-6 text-[var(--muted-text-color)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                  </svg>
                 )}
               </div>
 
               <!-- Content -->
               <div class="flex-1 min-w-0 text-left">
-                <div class="flex items-center gap-2">
-                  <h4
-                    class="collage-serif text-base font-bold text-[var(--text-color)] group-hover:text-[var(--link-color)] transition-colors truncate"
-                    transition:name={`project-title-${transitionSlug}`}
-                  >
-                    {project.title}
-                  </h4>
-                </div>
-                <p class="text-xs text-[var(--secondary-text-color)] line-clamp-2 mt-0.5 font-medium leading-relaxed">
+                <h3
+                  class="text-sm font-semibold text-[var(--text-color)] group-hover:text-[var(--link-color)] transition-colors truncate"
+                  transition:name={`project-title-${transitionSlug}`}
+                >
+                  {project.title}
+                </h3>
+                <p class="text-xs text-[var(--secondary-text-color)] line-clamp-2 mt-0.5 font-normal leading-relaxed">
                   {project.description}
                 </p>
               </div>
 
-              <!-- Arrow Seal -->
-              <div class="shrink-0 w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--card-bg-color)] flex items-center justify-center text-[var(--text-color)] group-hover:bg-[var(--btn-2-bg)] group-hover:text-[var(--btn-2-text)] transition-colors shadow-sm">
+              <!-- Arrow -->
+              <div class="shrink-0 w-7 h-7 rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg-color)] flex items-center justify-center text-[var(--muted-text-color)] group-hover:text-[var(--text-color)] group-hover:border-[var(--border-color)] transition-colors">
                 <svg
-                  class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform"
+                  class="w-3.5 h-3.5"
                   fill="none"
                   stroke="currentColor"
+                  stroke-width="2"
                   viewBox="0 0 24 24"
                 >
                   <path
                     d="M9 5l7 7-7 7"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    stroke-width="2.5"
                   />
                 </svg>
               </div>

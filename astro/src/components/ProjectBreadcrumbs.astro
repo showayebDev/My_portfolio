@@ -6,22 +6,22 @@ interface Props {
 const { projectTitle } = Astro.props;
 ---
 
-<div class="flex items-center flex-wrap gap-2 text-xs collage-mono font-bold text-[var(--secondary-text-color)] mb-6 py-2 px-3 bg-[var(--card-note-color)] border border-[var(--border-color)] rounded-lg shadow-sm w-fit anim-fade-in">
+<div class="flex items-center flex-wrap gap-2 text-xs font-mono text-[var(--muted-text-color)] mb-6 py-1.5 px-3 bg-[var(--card-raised-color)] border border-[var(--border-color)] rounded-lg w-fit anim-fade-in">
   <a
     href="/"
-    class="hover:text-[var(--link-color)] transition-colors hover:underline"
+    class="hover:text-[var(--text-color)] transition-colors"
   >
-    HOME
+    Home
   </a>
-  <span class="text-[var(--border-subtle)]">⟶</span>
+  <span class="opacity-40">/</span>
   <a
     href="/project"
-    class="hover:text-[var(--link-color)] transition-colors hover:underline"
+    class="hover:text-[var(--text-color)] transition-colors"
   >
-    PROJECTS
+    Projects
   </a>
-  <span class="text-[var(--border-subtle)]">⟶</span>
-  <span class="text-[var(--text-color)] bg-[var(--card-kraft-color)] px-2 py-0.5 rounded border border-[var(--border-subtle)] truncate max-w-[200px] sm:max-w-none">
+  <span class="opacity-40">/</span>
+  <span class="text-[var(--text-color)] font-medium truncate max-w-[200px] sm:max-w-none">
     {projectTitle}
   </span>
 </div>

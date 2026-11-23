@@ -4,366 +4,237 @@
   --bg-color: var(--bg-color);
   --text-color: var(--text-color);
   --secondary-text-color: var(--secondary-text-color);
+  --muted-text-color: var(--muted-text-color);
   --card-bg-color: var(--card-bg-color);
+  --card-raised-color: var(--card-raised-color);
   --border-color: var(--border-color);
-  --radius: 18px;
-  --btn-1-bg: var(--btn-1-bg);
-  --btn-1-text: var(--btn-1-text);
-  --btn-1-bg-hover: var(--btn-1-bg-hover);
-  --btn-2-bg: var(--btn-2-bg);
-  --btn-2-text: var(--btn-2-text);
-  --btn-2-bg-hover: var(--btn-color-2-bg-hover);
-  --hamburger-color: var(--hamburger-icon-color);
+  --border-subtle: var(--border-subtle);
+  --link-color: var(--link-color);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 :root {
   /* Typography families */
-  --font-caveat: 'Caveat', cursive, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-mono: 'Space Mono', 'Courier New', monospace;
-  --font-sans: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Collage Art Light Palette - Studio Scrapbook & Warm Linen */
-  --bg-color: #f6f1e8;
-  --bg-canvas: #fbf7f0;
-  --text-color: #231f1c;
-  --secondary-text-color: #635b52;
+  /* Warm Linen Neutral Ramp (Light) */
+  --bg-color: #f7f4ee;
+  --bg-canvas: #fbf9f4;
+  --text-color: #1a1715;
+  --secondary-text-color: #544c45;
+  --muted-text-color: #786f66;
   --link-color: #c2410c;
-  --card-bg-color: #fffefb;
-  --card-kraft-color: #f2e9dc;
-  --card-note-color: #fdfaf3;
-  --border-color: #d6ccbe;
-  --border-subtle: #eae1d4;
+  --card-bg-color: #ffffff;
+  --card-raised-color: #efe9df;
+  --card-kraft-color: #efe9df;
+  --card-note-color: #faf6f0;
+  --border-color: rgba(26, 23, 21, 0.10);
+  --border-subtle: rgba(26, 23, 21, 0.05);
 
-  /* Collage Shadows */
-  --paper-shadow: 0 4px 16px -2px rgba(50, 42, 34, 0.08), 0 2px 6px -1px rgba(50, 42, 34, 0.04);
-  --paper-shadow-sm: 0 2px 8px -1px rgba(50, 42, 34, 0.06), 0 1px 3px rgba(50, 42, 34, 0.03);
-  --paper-shadow-lg: 0 12px 28px -4px rgba(50, 42, 34, 0.12), 0 4px 10px -2px rgba(50, 42, 34, 0.05);
-  --paper-shadow-lift: 0 16px 36px -6px rgba(50, 42, 34, 0.14);
+  /* Subtle Clean Shadows */
+  --shadow-sm: 0 1px 2px rgba(26, 23, 21, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(26, 23, 21, 0.06), 0 2px 4px -1px rgba(26, 23, 21, 0.03);
+  --shadow-lg: 0 12px 24px -4px rgba(26, 23, 21, 0.08);
 
-  /* Washi Tape Strips */
-  --tape-amber: rgba(245, 178, 64, 0.82);
-  --tape-sage: rgba(121, 169, 134, 0.82);
-  --tape-cyan: rgba(94, 165, 198, 0.82);
-  --tape-coral: rgba(235, 122, 97, 0.82);
-  --tape-rose: rgba(240, 142, 172, 0.82);
-  --tape-lavender: rgba(181, 155, 222, 0.82);
-  --tape-kraft: rgba(198, 170, 138, 0.88);
+  /* Buttons & Controls */
+  --btn-1-bg: #efe9df;
+  --btn-1-text: #1a1715;
+  --btn-1-bg-hover: #e3dbc8;
+  --btn-2-bg: #1a1715;
+  --btn-2-text: #fdfbf7;
+  --btn-color-2-bg-hover: #2e2a27;
+  --hamburger-icon-color: #1a1715;
 
-  /* Stamps & Inks */
-  --stamp-red: #c53026;
-  --stamp-blue: #1d4ed8;
-  --stamp-green: #15803d;
-  --stamp-amber: #b45309;
-
-  /* Buttons */
-  --btn-1-bg: #f2e9dc;
-  --btn-1-text: #231f1c;
-  --btn-1-bg-hover: #e8dcce;
-  --btn-2-bg: #2d2824;
-  --btn-2-text: #fffefb;
-  --btn-color-2-bg-hover: #3f3934;
-  --hamburger-icon-color: #231f1c;
+  /* Status */
+  --status-live: #16a34a;
 }
 
 .dark {
-  /* Collage Art Dark Palette */
-  --bg-color: #151413;
-  --bg-canvas: #1b1918;
-  --text-color: #f7f2ea;
-  --secondary-text-color: #aba294;
+  /* Warm Ink / Graphite Neutral Ramp (Dark) */
+  --bg-color: #121213;
+  --bg-canvas: #0e0e0f;
+  --text-color: #ededed;
+  --secondary-text-color: #a1a1a6;
+  --muted-text-color: #85858b;
   --link-color: #fb923c;
-  --card-bg-color: #201e1b;
-  --card-kraft-color: #2a2723;
-  --card-note-color: #262420;
-  --border-color: #4a443b;
-  --border-subtle: #36322b;
+  --card-bg-color: #18181a;
+  --card-raised-color: #212124;
+  --card-kraft-color: #212124;
+  --card-note-color: #1d1d20;
+  --border-color: rgba(237, 237, 237, 0.08);
+  --border-subtle: rgba(237, 237, 237, 0.04);
 
-  /* Collage Shadows */
-  --paper-shadow: 0 6px 20px -2px rgba(0, 0, 0, 0.55), 0 2px 6px -1px rgba(0, 0, 0, 0.35);
-  --paper-shadow-sm: 0 3px 10px -1px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.25);
-  --paper-shadow-lg: 0 14px 32px -4px rgba(0, 0, 0, 0.65), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
-  --paper-shadow-lift: 0 18px 40px -6px rgba(0, 0, 0, 0.75);
+  /* Subtle Dark Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.65);
 
-  /* Washi Tape Strips */
-  --tape-amber: rgba(251, 191, 36, 0.82);
-  --tape-sage: rgba(52, 211, 153, 0.82);
-  --tape-cyan: rgba(56, 189, 248, 0.82);
-  --tape-coral: rgba(251, 113, 133, 0.82);
-  --tape-rose: rgba(244, 114, 182, 0.82);
-  --tape-lavender: rgba(192, 132, 252, 0.82);
-  --tape-kraft: rgba(168, 142, 110, 0.85);
+  /* Buttons & Controls */
+  --btn-1-bg: #212124;
+  --btn-1-text: #ededed;
+  --btn-1-bg-hover: #2b2b2f;
+  --btn-2-bg: #ededed;
+  --btn-2-text: #121213;
+  --btn-color-2-bg-hover: #ffffff;
+  --hamburger-icon-color: #ededed;
 
-  /* Stamps & Inks */
-  --stamp-red: #f87171;
-  --stamp-blue: #60a5fa;
-  --stamp-green: #4ade80;
-  --stamp-amber: #fde047;
-
-  /* Buttons */
-  --btn-1-bg: #2a2723;
-  --btn-1-text: #f7f2ea;
-  --btn-1-bg-hover: #36322b;
-  --btn-2-bg: #f7f2ea;
-  --btn-2-text: #151413;
-  --btn-color-2-bg-hover: #ebe2d5;
-  --hamburger-icon-color: #f7f2ea;
+  /* Status */
+  --status-live: #4cc38a;
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: var(--font-sans);
-  background-image: 
-    radial-gradient(circle at 1px 1px, rgba(45, 40, 36, 0.07) 1px, transparent 0);
-  background-size: 24px 24px;
-  background-attachment: fixed;
   min-height: 100vh;
   position: relative;
-}
-
-.dark body,
-html.dark body {
-  background-image: 
-    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
-}
-
-* {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-h1, h2, h3, h4, .collage-serif {
-  font-family: var(--font-serif);
-  letter-spacing: -0.015em;
-}
-
-.collage-handwritten {
-  font-family: var(--font-caveat);
-}
-
-.collage-mono {
-  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ============================================================
-   COLLAGE ART CORE UTILITIES
+   CLEAN SURFACE & CARD SYSTEM
    ============================================================ */
 
+.clean-card,
 .collage-card {
   background-color: var(--card-bg-color);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  box-shadow: var(--paper-shadow);
+  box-shadow: var(--shadow-sm);
   position: relative;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.clean-card:hover,
 .collage-card:hover {
-  box-shadow: var(--paper-shadow-lg);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-md);
 }
 
 .collage-kraft {
-  background-color: var(--card-kraft-color);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--paper-shadow);
+  background-color: var(--card-raised-color);
 }
 
-/* Washi Tape Strip */
-.washi-tape {
-  position: absolute;
-  height: 22px;
-  background-color: var(--tape-amber);
-  border-left: 2px dashed rgba(0, 0, 0, 0.25);
-  border-right: 2px dashed rgba(0, 0, 0, 0.25);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-  z-index: 20;
-  pointer-events: none;
-  opacity: 0.92;
-  backdrop-filter: blur(1px);
-}
-
-.washi-tape-amber { background-color: var(--tape-amber); }
-.washi-tape-sage { background-color: var(--tape-sage); }
-.washi-tape-cyan { background-color: var(--tape-cyan); }
-.washi-tape-coral { background-color: var(--tape-coral); }
-.washi-tape-rose { background-color: var(--tape-rose); }
-.washi-tape-lavender { background-color: var(--tape-lavender); }
-.washi-tape-kraft { background-color: var(--tape-kraft); }
-
-.washi-tape-center {
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-1deg);
-  width: 90px;
-}
-
-.washi-tape-corner-left {
-  top: -9px;
-  left: 14px;
-  transform: rotate(-4deg);
-  width: 75px;
-}
-
-.washi-tape-corner-right {
-  top: -9px;
-  right: 14px;
-  transform: rotate(3.5deg);
-  width: 75px;
-}
-
-/* Polaroid Photo Frame */
+/* Clean Media Container (Replaces Polaroid Frame) */
+.media-container,
 .polaroid-frame {
-  background-color: #ffffff;
+  background-color: var(--card-raised-color);
   border: 1px solid var(--border-color);
-  padding: 10px 10px 24px 10px;
-  box-shadow: var(--paper-shadow);
+  border-radius: 12px;
+  padding: 6px;
   display: inline-block;
   position: relative;
-  transform: rotate(-1.8deg);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.dark .polaroid-frame {
-  background-color: #272421;
-  border-color: #4a443b;
-}
-
-.polaroid-frame:hover {
-  transform: rotate(0deg) scale(1.02);
-  box-shadow: var(--paper-shadow-lg);
+  transition: border-color 0.18s ease;
 }
 
 .polaroid-caption {
-  font-family: var(--font-caveat);
-  font-size: 1.25rem;
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-top: 6px;
   text-align: center;
-  color: #1f1d1a;
-  margin-top: 8px;
-  font-weight: 700;
 }
 
-.dark .polaroid-caption {
-  color: #f7f2ea;
-}
-
-/* Die-Cut Sticker */
-.die-cut-sticker {
-  background-color: var(--card-bg-color);
+/* Quiet Section & Meta Badges (Replaces DYMO & Postage Stamps) */
+.meta-tag,
+.dymo-label,
+.postage-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background-color: var(--card-raised-color);
+  color: var(--secondary-text-color);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
-  box-shadow: var(--paper-shadow-sm);
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  position: relative;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Clean Button System (Replaces Cutout / Tactile) */
+.tactile-btn,
+.btn-clean {
+  background-color: var(--card-raised-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 8px 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  user-select: none;
-}
-
-.die-cut-sticker:hover {
-  transform: translateY(-4px) rotate(2deg) scale(1.06);
-  box-shadow: var(--paper-shadow);
-  z-index: 15;
-}
-
-/* DYMO Label Maker Ribbon */
-.dymo-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  background-color: #211e1c;
-  color: #fffefb;
-  padding: 3px 10px;
-  border-radius: 3px;
-  box-shadow: 1px 2px 0px rgba(0, 0, 0, 0.35);
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
-  user-select: none;
-}
-
-.dark .dymo-label {
-  background-color: #fffefb;
-  color: #151413;
-  box-shadow: 1px 2px 0px rgba(0, 0, 0, 0.6);
-}
-
-/* Vintage Postage Stamp */
-.postage-stamp {
-  border: 1px dashed var(--border-color);
-  background-color: var(--card-note-color);
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 1px 3px rgba(50, 42, 34, 0.05);
-}
-
-/* Tactile 3D Cutout Button */
-.tactile-btn {
-  background-color: var(--card-bg-color);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: var(--paper-shadow-sm);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  transition: all 0.18s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   cursor: pointer;
 }
 
-.tactile-btn:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: var(--paper-shadow);
-}
-
-.tactile-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px transparent;
-}
-
-.tactile-btn-primary {
-  background-color: var(--btn-2-bg);
-  color: var(--btn-2-text);
+.tactile-btn:hover,
+.btn-clean:hover {
+  background-color: var(--btn-1-bg-hover);
   border-color: var(--border-color);
 }
 
-.tactile-btn-primary:hover {
+.tactile-btn:active,
+.btn-clean:active {
+  transform: scale(0.98);
+}
+
+.tactile-btn-primary,
+.btn-clean-primary {
+  background-color: var(--btn-2-bg);
+  color: var(--btn-2-text);
+  border-color: transparent;
+}
+
+.tactile-btn-primary:hover,
+.btn-clean-primary:hover {
   background-color: var(--btn-color-2-bg-hover);
 }
 
-/* Skill Sticker Badge */
+/* Sticker / Badge Helper (Replaces Die-Cut Sticker) */
+.die-cut-sticker {
+  background-color: var(--card-raised-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.die-cut-sticker:hover {
+  background-color: var(--card-bg-color);
+}
+
+/* Skill Item Container */
 .skill-sticker {
-  position: relative;
   background-color: var(--card-bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
-  box-shadow: var(--paper-shadow-sm);
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 12px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 10px;
-  height: fit-content;
+  transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .skill-sticker:hover {
-  transform: translateY(-5px) rotate(2deg) scale(1.05);
-  box-shadow: var(--paper-shadow-lg);
-  border-color: var(--skill-color, var(--border-color));
+  border-color: var(--border-subtle);
+  transform: translateY(-2px);
 }
 
 .skill-sticker-ring {
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   border: 1px solid var(--border-color);
   background: radial-gradient(closest-side, var(--card-bg-color) 78%, transparent 80% 100%),
@@ -371,12 +242,11 @@ h1, h2, h3, h4, .collage-serif {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 3px rgba(50, 42, 34, 0.06);
 }
 
 .skill-sticker-inner {
-  width: 56px;
-  height: 56px;
+  width: 50px;
+  height: 50px;
   background-color: var(--card-bg-color);
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
@@ -385,18 +255,38 @@ h1, h2, h3, h4, .collage-serif {
   justify-content: center;
 }
 
+/* Legacy helpers for smooth fallback */
+.washi-tape {
+  display: none !important;
+}
+
+.collage-serif {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.collage-handwritten {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.collage-mono {
+  font-family: var(--font-mono);
+}
+
 /* ============================================================
-   PURE CSS ENTRANCE ANIMATIONS (REPLACING GSAP)
+   MEASURED ENTRANCE ANIMATIONS
    ============================================================ */
 
 @keyframes cssFadeSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(22px) scale(0.99);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0px) scale(1);
+    transform: translateY(0px);
   }
 }
 
@@ -411,23 +301,19 @@ h1, h2, h3, h4, .collage-serif {
 
 .anim-fade-up {
   opacity: 0;
-  animation: cssFadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cssFadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .anim-fade-in {
   opacity: 0;
-  animation: cssFadeIn 0.35s ease-out forwards;
+  animation: cssFadeIn 0.25s ease-out forwards;
 }
 
-.anim-delay-50  { animation-delay: 50ms; }
-.anim-delay-100 { animation-delay: 100ms; }
-.anim-delay-150 { animation-delay: 150ms; }
-.anim-delay-200 { animation-delay: 200ms; }
-.anim-delay-250 { animation-delay: 250ms; }
-.anim-delay-300 { animation-delay: 300ms; }
-.anim-delay-350 { animation-delay: 350ms; }
-.anim-delay-400 { animation-delay: 400ms; }
-.anim-delay-500 { animation-delay: 500ms; }
+.anim-delay-50  { animation-delay: 40ms; }
+.anim-delay-100 { animation-delay: 80ms; }
+.anim-delay-150 { animation-delay: 120ms; }
+.anim-delay-200 { animation-delay: 160ms; }
+.anim-delay-250 { animation-delay: 200ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .anim-fade-up,
@@ -448,7 +334,7 @@ h1, h2, h3, h4, .collage-serif {
   font-family: var(--font-sans);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  box-shadow: var(--paper-shadow);
+  box-shadow: var(--shadow-sm);
   padding: 24px;
 }
 
@@ -456,17 +342,17 @@ h1, h2, h3, h4, .collage-serif {
 .markdown-body h2,
 .markdown-body h3,
 .markdown-body h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   color: var(--text-color) !important;
-  font-weight: 700;
-  margin-top: 28px;
+  font-weight: 600;
+  margin-top: 24px;
   margin-bottom: 12px;
 }
 
 .markdown-body h1,
 .markdown-body h2,
 .markdown-body h3 {
-  border-bottom: 2px dashed var(--border-subtle) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
   padding-bottom: 8px;
 }
 
@@ -474,23 +360,21 @@ h1, h2, h3, h4, .collage-serif {
 .markdown-body ul,
 .markdown-body ol {
   color: var(--text-color) !important;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .markdown-body p:not([align="center"]),
 .markdown-body li,
 .markdown-body blockquote,
 .markdown-body blockquote p {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
 }
 
 .markdown-body a {
   color: var(--link-color) !important;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-style: wavy;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .markdown-body a:has(img) {
@@ -500,15 +384,14 @@ h1, h2, h3, h4, .collage-serif {
   vertical-align: middle;
 }
 
-/* Markdown Images, Badges, & Shields */
 .markdown-body img {
   display: inline-block !important;
   vertical-align: middle;
   max-width: 100%;
   height: auto;
   box-sizing: content-box;
-  margin: 3px 2px;
-  border-radius: 4px;
+  margin: 4px 2px;
+  border-radius: 6px;
 }
 
 .markdown-body p[align="center"],
@@ -520,60 +403,55 @@ h1, h2, h3, h4, .collage-serif {
 .markdown-body div[align="center"] img {
   display: inline-block !important;
   vertical-align: middle;
-  margin: 3px 3px;
+  margin: 4px 4px;
 }
 
-/* Blockquote */
 .markdown-body blockquote {
-  border-left: 4px solid var(--link-color) !important;
-  background-color: var(--card-note-color);
+  border-left: 3px solid var(--link-color) !important;
+  background-color: var(--card-raised-color);
   color: var(--secondary-text-color) !important;
-  padding: 14px 20px !important;
-  margin: 18px 0 !important;
-  border-radius: 0 10px 10px 0;
-  font-style: italic;
+  padding: 12px 16px !important;
+  margin: 16px 0 !important;
+  border-radius: 0 8px 8px 0;
 }
 
 .markdown-body blockquote p {
   margin: 0 !important;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
-/* Horizontal Rule */
 .markdown-body hr {
   border: 0;
-  border-top: 2px dashed var(--border-subtle) !important;
+  border-top: 1px solid var(--border-subtle) !important;
   margin: 24px 0 !important;
   height: 0;
 }
 
-/* Lists */
 .markdown-body ul {
   list-style-type: disc !important;
-  padding-left: 24px !important;
-  margin: 14px 0 !important;
+  padding-left: 20px !important;
+  margin: 12px 0 !important;
 }
 
 .markdown-body ol {
   list-style-type: decimal !important;
-  padding-left: 24px !important;
-  margin: 14px 0 !important;
+  padding-left: 20px !important;
+  margin: 12px 0 !important;
 }
 
 .markdown-body li {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .markdown-body li > p {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
-/* Tables */
 .markdown-body table {
   width: 100%;
   border-collapse: collapse;
-  margin: 20px 0;
-  font-size: 0.9rem;
+  margin: 18px 0;
+  font-size: 0.875rem;
   overflow-x: auto;
   display: block;
 }
@@ -581,31 +459,25 @@ h1, h2, h3, h4, .collage-serif {
 .markdown-body th,
 .markdown-body td {
   border: 1px solid var(--border-color);
-  padding: 10px 14px;
+  padding: 8px 12px;
   text-align: left;
 }
 
 .markdown-body th {
-  background-color: var(--card-kraft-color);
-  font-weight: 700;
+  background-color: var(--card-raised-color);
+  font-weight: 600;
 }
 
 .markdown-body pre {
-  background-color: #f5eedf !important;
-  color: #231f1c !important;
+  background-color: var(--card-raised-color) !important;
+  color: var(--text-color) !important;
   font-family: var(--font-mono) !important;
   border: 1px solid var(--border-color) !important;
-  border-radius: 12px !important;
-  padding: 18px 20px !important;
-  margin: 20px 0 !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  margin: 16px 0 !important;
   position: relative !important;
   overflow-x: auto !important;
-}
-
-.dark .markdown-body pre {
-  background-color: #141311 !important;
-  color: #f3efe6 !important;
-  border-color: var(--border-color) !important;
 }
 
 .markdown-body pre > code {
@@ -613,46 +485,44 @@ h1, h2, h3, h4, .collage-serif {
   border: none !important;
   padding: 0 !important;
   font-family: var(--font-mono) !important;
-  font-size: 0.9rem !important;
-  line-height: 1.65 !important;
+  font-size: 0.85rem !important;
+  line-height: 1.6 !important;
   display: block;
 }
 
 .markdown-body :not(pre) > code {
-  background-color: var(--card-kraft-color) !important;
+  background-color: var(--card-raised-color) !important;
   color: var(--text-color) !important;
   font-family: var(--font-mono) !important;
   font-size: 0.85em !important;
-  padding: 2.5px 7px !important;
-  border-radius: 6px !important;
-  border: 1.5px solid var(--border-color) !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--border-color) !important;
 }
 
 .markdown-body .markdown-copy-btn {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   background: var(--card-bg-color);
-  color: var(--text-color);
-  border: 1.5px solid var(--border-color);
+  color: var(--secondary-text-color);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  box-shadow: 1px 1px 0px var(--border-color);
-  padding: 4px 10px;
+  padding: 4px 8px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.6875rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
   z-index: 10;
 }
 
-.dark .markdown-body .markdown-copy-btn {
-  background: rgba(255, 255, 255, 0.08);
-  color: #d6d3cd;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.markdown-body .markdown-copy-btn:hover {
+  color: var(--text-color);
+  background-color: var(--card-raised-color);
 }
 
 .markdown-body .markdown-copy-btn.copied {
@@ -661,172 +531,88 @@ h1, h2, h3, h4, .collage-serif {
   border-color: #16a34a !important;
 }
 
-/* Custom Collage Scrollbar */
+.dark .markdown-body .markdown-copy-btn.copied {
+  background: #14532d !important;
+  color: #86efac !important;
+  border-color: #22c55e !important;
+}
+
+/* Clean Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-color);
-  border-left: 1px dashed var(--border-subtle);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--card-kraft-color);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  box-shadow: 1px 1px 0px var(--border-color);
+  background: var(--border-color);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--tape-amber);
+  background: var(--secondary-text-color);
 }
 
 /* ============================================================
-   CUSTOM VIEW TRANSITIONS KEYFRAMES
+   VIEW TRANSITION KEYFRAMES
    ============================================================ */
 
-/* 1. Zoom Transition */
 @keyframes vtZoomOut {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.95);
-  }
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.98); }
 }
 @keyframes vtZoomIn {
-  from {
-    opacity: 0;
-    transform: scale(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes vtZoomOutReverse {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.05);
-  }
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.02); }
 }
 @keyframes vtZoomInReverse {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-/* 2. Slide-Up / Vertical Transition */
 @keyframes vtSlideUpOld {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-12px); }
 }
 @keyframes vtSlideUpNew {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes vtSlideDownOld {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(24px);
-  }
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(12px); }
 }
 @keyframes vtSlideDownNew {
-  from {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* 3. Cinematic Blur Transition */
 @keyframes vtBlurOut {
-  from {
-    opacity: 1;
-    filter: blur(0px);
-  }
-  to {
-    opacity: 0;
-    filter: blur(8px);
-  }
+  from { opacity: 1; filter: blur(0px); }
+  to { opacity: 0; filter: blur(4px); }
 }
 @keyframes vtBlurIn {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0px);
-  }
+  from { opacity: 0; filter: blur(4px); }
+  to { opacity: 1; filter: blur(0px); }
 }
 
-/* 4. 3D Perspective Flip Transition */
 @keyframes vtFlipOut {
-  from {
-    opacity: 1;
-    transform: perspective(1200px) rotateY(0deg);
-  }
-  to {
-    opacity: 0;
-    transform: perspective(1200px) rotateY(-8deg);
-  }
+  from { opacity: 1; transform: perspective(1200px) rotateY(0deg); }
+  to { opacity: 0; transform: perspective(1200px) rotateY(-4deg); }
 }
 @keyframes vtFlipIn {
-  from {
-    opacity: 0;
-    transform: perspective(1200px) rotateY(8deg);
-  }
-  to {
-    opacity: 1;
-    transform: perspective(1200px) rotateY(0deg);
-  }
+  from { opacity: 0; transform: perspective(1200px) rotateY(4deg); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0deg); }
 }
 @keyframes vtFlipOutReverse {
-  from {
-    opacity: 1;
-    transform: perspective(1200px) rotateY(0deg);
-  }
-  to {
-    opacity: 0;
-    transform: perspective(1200px) rotateY(8deg);
-  }
+  from { opacity: 1; transform: perspective(1200px) rotateY(0deg); }
+  to { opacity: 0; transform: perspective(1200px) rotateY(4deg); }
 }
 @keyframes vtFlipInReverse {
-  from {
-    opacity: 0;
-    transform: perspective(1200px) rotateY(-8deg);
-  }
-  to {
-    opacity: 1;
-    transform: perspective(1200px) rotateY(0deg);
-  }
+  from { opacity: 0; transform: perspective(1200px) rotateY(-4deg); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0deg); }
 }

@@ -24,7 +24,7 @@ const categories = [
         { id: "framework", label: "Framework" },
         { id: "language", label: "Language" },
         { id: "database", label: "Database" },
-        { id: "auth-services", label: "Auth/Services" },
+        { id: "auth-services", label: "Auth & Services" },
         { id: "tools", label: "Tools" },
       ]),
 ];
@@ -43,32 +43,29 @@ function getCategoryIds(cats: any): string[] {
 }
 ---
 
-<section class="collage-card p-6 sm:p-7 relative overflow-visible anim-fade-up anim-delay-200" id="experience">
-  <!-- Washi Tape Accent -->
-  <div class="washi-tape washi-tape-corner-right washi-tape-sage"></div>
-
+<section class="clean-card p-6 sm:p-7 anim-fade-up anim-delay-200" id="experience">
   <!-- Section Header -->
-  <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-3 border-b-2 border-dashed border-[var(--border-subtle)]">
+  <div class="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border-subtle)]">
     <div class="flex items-center gap-2.5">
-      <span class="dymo-label">
-        ✦ SKILLS ✦
-      </span>
+      <h2 class="text-lg font-bold text-[var(--text-color)] tracking-tight">
+        Technical Skills
+      </h2>
     </div>
-    <span class="collage-handwritten text-xl font-bold text-[var(--link-color)] -rotate-1">
-      Swatches & Proven Tools
+    <span class="meta-tag">
+      Stack
     </span>
   </div>
 
   <!-- Category Tabs -->
-  <div class="flex flex-wrap gap-2 mb-8 overflow-x-auto pb-2 border-b border-[var(--border-subtle)]" id="skill-tabs">
+  <div class="flex flex-wrap gap-2 mb-6 overflow-x-auto pb-1" id="skill-tabs">
     {categories.map((cat, idx) => (
       <button
         type="button"
         data-cat-target={cat.id}
-        class={`skill-cat-btn px-3.5 py-1.5 rounded-lg text-xs collage-mono font-bold tracking-wider uppercase transition-all cursor-pointer border ${
+        class={`skill-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
           idx === 0
-            ? "active-tab bg-[var(--btn-2-bg)] text-[var(--btn-2-text)] border-[var(--border-color)] shadow-sm -rotate-1 scale-105"
-            : "bg-[var(--card-note-color)] text-[var(--secondary-text-color)] border-[var(--border-subtle)] hover:bg-[var(--card-kraft-color)] hover:text-[var(--text-color)]"
+            ? "active-tab bg-[var(--btn-2-bg)] text-[var(--btn-2-text)] border-transparent"
+            : "bg-[var(--card-raised-color)] text-[var(--secondary-text-color)] border-[var(--border-color)] hover:bg-[var(--card-bg-color)] hover:text-[var(--text-color)]"
         }`}
       >
         {cat.label}
@@ -76,33 +73,24 @@ function getCategoryIds(cats: any): string[] {
     ))}
   </div>
 
-  <!-- Skills Grid: Die-Cut Stickers -->
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 justify-items-center content-start items-start min-h-[260px]" id="skills-grid">
-    {skills.map((skill, index) => {
+  <!-- Skills Grid -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 justify-items-center content-start items-start min-h-[220px]" id="skills-grid">
+    {skills.map((skill) => {
       const catIds = getCategoryIds(skill.categories).join(" ");
       const iconSrc = (typeof skill.icon === "object" && skill.icon?.url)
         ? skill.icon.url
         : skill.iconUrl || skill.src || "";
       const percent = Number(skill.percent) || 0;
 
-      const tiltClass =
-        index % 4 === 0
-          ? "hover:-rotate-2"
-          : index % 4 === 1
-          ? "hover:rotate-2"
-          : index % 4 === 2
-          ? "hover:rotate-3"
-          : "hover:-rotate-3";
-
       return (
         <div
-          class={`skill-item skill-sticker w-full max-w-[130px] h-fit self-start ${tiltClass} transition-all duration-300`}
+          class="skill-item skill-sticker w-full max-w-[130px] h-fit self-start"
           data-skill-cats={catIds}
           style={`--skill-color: ${skill.color || "#f59e0b"}`}
         >
           {showPercent ? (
             <div
-              class="skill-sticker-ring mb-3"
+              class="skill-sticker-ring mb-2.5"
               style={`--skill-percent: ${percent}%`}
             >
               <div class="skill-sticker-inner">
@@ -110,40 +98,44 @@ function getCategoryIds(cats: any): string[] {
                   <img
                     src={iconSrc}
                     alt={skill.name}
-                    width="32"
-                    height="32"
-                    class="w-8 h-8 object-contain select-none transition-transform duration-300 hover:scale-110"
+                    width="28"
+                    height="28"
+                    class="w-7 h-7 object-contain select-none"
                     loading="lazy"
                   />
                 ) : (
-                  <span class="text-xs">⚡</span>
+                  <svg class="w-4 h-4 text-[var(--muted-text-color)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
                 )}
               </div>
             </div>
           ) : (
-            <div class="w-14 h-14 rounded-full border border-[var(--border-subtle)] bg-[var(--card-note-color)] p-2.5 flex items-center justify-center mb-3 shadow-inner hover:rotate-6 transition-transform">
+            <div class="w-12 h-12 rounded-xl border border-[var(--border-subtle)] bg-[var(--card-raised-color)] p-2 flex items-center justify-center mb-2.5">
               {iconSrc ? (
                 <img
                   src={iconSrc}
                   alt={skill.name}
-                  width="34"
-                  height="34"
-                  class="w-8.5 h-8.5 object-contain select-none transition-transform duration-300 hover:scale-110"
+                  width="28"
+                  height="28"
+                  class="w-7 h-7 object-contain select-none"
                   loading="lazy"
                 />
               ) : (
-                <span class="text-xs">⚡</span>
+                <svg class="w-4 h-4 text-[var(--muted-text-color)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
               )}
             </div>
           )}
 
-          <span class="collage-mono text-xs font-bold text-[var(--text-color)] text-center tracking-tight">
+          <span class="text-xs font-semibold text-[var(--text-color)] text-center tracking-tight">
             {skill.name}
           </span>
 
           {showPercent && (
-            <span class="collage-handwritten text-sm font-bold text-[var(--link-color)] mt-0.5">
-              {percent}% approved
+            <span class="font-mono text-[11px] text-[var(--muted-text-color)] mt-0.5 tabular-nums">
+              {percent}%
             </span>
           )}
         </div>
@@ -161,12 +153,12 @@ function getCategoryIds(cats: any): string[] {
       const target = btn.getAttribute('data-cat-target');
       
       tabButtons.forEach(b => {
-        b.classList.remove('active-tab', 'bg-[var(--btn-2-bg)]', 'text-[var(--btn-2-text)]', 'border-[var(--border-color)]', 'shadow-sm', '-rotate-1', 'scale-105');
-        b.classList.add('bg-[var(--card-note-color)]', 'text-[var(--secondary-text-color)]', 'border-[var(--border-subtle)]');
+        b.classList.remove('active-tab', 'bg-[var(--btn-2-bg)]', 'text-[var(--btn-2-text)]', 'border-transparent');
+        b.classList.add('bg-[var(--card-raised-color)]', 'text-[var(--secondary-text-color)]', 'border-[var(--border-color)]');
       });
 
-      btn.classList.remove('bg-[var(--card-note-color)]', 'text-[var(--secondary-text-color)]', 'border-[var(--border-subtle)]');
-      btn.classList.add('active-tab', 'bg-[var(--btn-2-bg)]', 'text-[var(--btn-2-text)]', 'border-[var(--border-color)]', 'shadow-sm', '-rotate-1', 'scale-105');
+      btn.classList.remove('bg-[var(--card-raised-color)]', 'text-[var(--secondary-text-color)]', 'border-[var(--border-color)]');
+      btn.classList.add('active-tab', 'bg-[var(--btn-2-bg)]', 'text-[var(--btn-2-text)]', 'border-transparent');
 
       skillItems.forEach(item => {
         const cats = item.getAttribute('data-skill-cats') || '';

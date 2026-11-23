@@ -101,6 +101,12 @@ const SANITIZE_OPTIONS = {
   allowedClasses: {
     "*": ["hljs*", "language-*"],
   },
+  transformTags: {
+    a: sanitizeHtml.simpleTransform("a", {
+      target: "_blank",
+      rel: "noopener noreferrer",
+    }),
+  },
 };
 
 export function renderMarkdown(content) {

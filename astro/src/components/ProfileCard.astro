@@ -44,17 +44,13 @@ const showToggle = configTheme !== "dark" && configTheme !== "light";
 ---
 
 <aside class="w-full lg:w-1/3 xl:w-1/4 space-y-8 anim-fade-up" id="profile">
-  <section class="collage-card p-6 sm:p-7 md:p-8 lg:p-7 flex flex-col items-center text-center relative overflow-visible">
-    <!-- Top Washi Tape Strips -->
-    <div class="washi-tape washi-tape-center washi-tape-amber"></div>
-    <div class="washi-tape washi-tape-corner-right washi-tape-sage"></div>
-
-    <!-- Header Row: Theme Toggle + DYMO Tape Label -->
-    <div class="flex justify-between items-center w-full mb-6 pt-1 text-[var(--secondary-text-color)]">
+  <section class="clean-card p-6 sm:p-7 flex flex-col items-center text-center relative">
+    <!-- Header Row: Theme Toggle -->
+    <div class="flex justify-between items-center w-full mb-6 text-[var(--secondary-text-color)]">
       {showToggle ? (
         <button
           id="theme-toggle-btn"
-          class="die-cut-sticker p-2 hover:bg-[var(--card-kraft-color)] cursor-pointer"
+          class="p-2 rounded-lg border border-[var(--border-color)] bg-[var(--card-raised-color)] hover:bg-[var(--card-bg-color)] transition-colors cursor-pointer"
           title="Toggle Theme"
           type="button"
           data-config={configTheme}
@@ -85,107 +81,102 @@ const showToggle = configTheme !== "dark" && configTheme !== "light";
         <div class="w-8 h-8"></div>
       )}
 
-      <div class="dymo-label">
-        <span>✦ PROFILE ✦</span>
-      </div>
+      <span class="meta-tag">
+        Profile
+      </span>
 
       <div class="w-8 h-8"></div>
     </div>
 
-    <!-- Profile Body: 2 columns on tablet, single column on mobile & desktop -->
-    <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6 md:gap-8 items-start">
+    <!-- Profile Body -->
+    <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6 items-start">
       <!-- Section 1: Visual Identity & Bio -->
       <div class="flex flex-col items-center text-center w-full">
-        <!-- Status Postage Stamp Badge -->
+        <!-- Status Indicator -->
         {status && (
-          <div class="mb-5 postage-stamp bg-[var(--card-kraft-color)] border-dashed border-[var(--border-color)]">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span>
-            <span class="font-bold text-[11px] uppercase tracking-wider text-[var(--text-color)]">
+          <div class="mb-5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--card-raised-color)] border border-[var(--border-color)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--status-live)]"></span>
+            <span class="font-medium text-xs text-[var(--secondary-text-color)]">
               {status}
             </span>
           </div>
         )}
 
-        <!-- Vintage Polaroid Avatar -->
-        <div class="mb-6 relative group">
-          <div class="washi-tape washi-tape-center washi-tape-coral !w-[60px] !h-[16px] !top-[-8px]"></div>
-
-          <div class="polaroid-frame">
-            <div class="w-32 h-32 overflow-hidden border border-[var(--border-color)] bg-[var(--card-kraft-color)] flex items-center justify-center">
-              {avatarSrc ? (
-                <img
-                  alt={name || "Profile"}
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  src={avatarSrc}
-                  width="140"
-                  height="140"
-                  loading="eager"
-                />
-              ) : (
-                <span class="text-4xl text-[var(--secondary-text-color)] select-none">
-                  {name ? name.charAt(0).toUpperCase() : "👤"}
-                </span>
-              )}
-            </div>
+        <!-- Avatar Media Container -->
+        <div class="mb-5 relative">
+          <div class="w-32 h-32 rounded-2xl overflow-hidden border border-[var(--border-color)] bg-[var(--card-raised-color)] flex items-center justify-center shadow-sm">
+            {avatarSrc ? (
+              <img
+                alt={name || "Profile"}
+                class="w-full h-full object-cover"
+                src={avatarSrc}
+                width="128"
+                height="128"
+                loading="eager"
+              />
+            ) : (
+              <span class="text-4xl text-[var(--secondary-text-color)] select-none">
+                {name ? name.charAt(0).toUpperCase() : ""}
+              </span>
+            )}
           </div>
         </div>
 
-        <!-- Name & Greeting Typography -->
+        <!-- Name & Greeting -->
         {(greeting || name) && (
           <div class="mb-2">
-            <p class="collage-handwritten text-xl text-[var(--link-color)] font-bold -rotate-1">
-              {greeting || "Hello there!"}
-            </p>
-            <h1 class="collage-serif text-2xl font-extrabold text-[var(--text-color)] mt-0.5">
+            {greeting && (
+              <p class="text-xs uppercase font-mono tracking-wider text-[var(--muted-text-color)] mb-1">
+                {greeting}
+              </p>
+            )}
+            <h1 class="text-2xl font-bold text-[var(--text-color)] tracking-tight">
               {name}
             </h1>
           </div>
         )}
 
-        <!-- Bio in Archival Index Paper Scrap -->
+        <!-- Bio Note -->
         {bio && (
-          <div class="w-full mt-3 p-3.5 bg-[var(--card-kraft-color)] border border-[var(--border-color)] rounded-xl shadow-inner relative text-left">
-            <div class="absolute -top-2.5 right-4 px-2 py-0.5 bg-[var(--card-bg-color)] border border-[var(--border-color)] rounded text-[9px] collage-mono font-bold uppercase tracking-wider text-[var(--secondary-text-color)]">
-              NOTE
-            </div>
-            <p class="text-xs text-[var(--text-color)] leading-relaxed font-medium">
+          <div class="w-full mt-3 p-4 bg-[var(--card-raised-color)] border border-[var(--border-color)] rounded-xl text-left">
+            <p class="text-xs text-[var(--secondary-text-color)] leading-relaxed font-normal">
               {bio}
             </p>
           </div>
         )}
       </div>
 
-      <!-- Section 2: Quick Info & Postal Dispatch / Socials -->
-      <div class="flex flex-col w-full md:border-l md:border-dashed md:border-[var(--border-subtle)] md:pl-8 lg:border-l-0 lg:pl-0 md:justify-center">
-        <!-- Quick Info Field Entries -->
+      <!-- Section 2: Quick Info & Socials -->
+      <div class="flex flex-col w-full md:border-l md:border-[var(--border-subtle)] md:pl-6 lg:border-l-0 lg:pl-0 md:justify-center">
+        <!-- Quick Info Entries -->
         {hasQuickInfo && (
-          <div class="w-full mt-6 md:mt-0 pt-5 md:pt-0 border-t-2 md:border-t-0 lg:border-t-2 lg:pt-5 lg:mt-6 border-dashed border-[var(--border-subtle)] space-y-2.5 text-xs">
+          <div class="w-full space-y-2 text-xs">
             {showJob && job && (
-              <div class="flex justify-between items-center bg-[var(--card-note-color)] px-3 py-2 rounded-lg border border-[var(--border-subtle)]">
-                <span class="collage-mono text-[10px] uppercase font-bold text-[var(--secondary-text-color)]">
-                  [ROLE]
+              <div class="flex justify-between items-center bg-[var(--card-raised-color)] px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)]">
+                <span class="font-mono text-[11px] text-[var(--muted-text-color)]">
+                  Role
                 </span>
-                <span class="text-[var(--text-color)] font-bold">
+                <span class="text-[var(--text-color)] font-medium">
                   {job}
                 </span>
               </div>
             )}
             {showLocation && location && (
-              <div class="flex justify-between items-center bg-[var(--card-note-color)] px-3 py-2 rounded-lg border border-[var(--border-subtle)]">
-                <span class="collage-mono text-[10px] uppercase font-bold text-[var(--secondary-text-color)]">
-                  [BASE]
+              <div class="flex justify-between items-center bg-[var(--card-raised-color)] px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)]">
+                <span class="font-mono text-[11px] text-[var(--muted-text-color)]">
+                  Location
                 </span>
-                <span class="text-[var(--text-color)] font-bold">
+                <span class="text-[var(--text-color)] font-medium">
                   {location}
                 </span>
               </div>
             )}
             {showExperience && experience && (
-              <div class="flex justify-between items-center bg-[var(--card-note-color)] px-3 py-2 rounded-lg border border-[var(--border-subtle)]">
-                <span class="collage-mono text-[10px] uppercase font-bold text-[var(--secondary-text-color)]">
-                  [EXP]
+              <div class="flex justify-between items-center bg-[var(--card-raised-color)] px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)]">
+                <span class="font-mono text-[11px] text-[var(--muted-text-color)]">
+                  Experience
                 </span>
-                <span class="text-[var(--text-color)] font-bold">
+                <span class="text-[var(--text-color)] font-medium">
                   {experience}
                 </span>
               </div>
@@ -193,12 +184,12 @@ const showToggle = configTheme !== "dark" && configTheme !== "light";
           </div>
         )}
 
-        <!-- Postal Dispatch & Social Stickers -->
+        <!-- Social Links & Contact -->
         {(socials.length > 0 || email) && (
-          <div class={`w-full ${hasQuickInfo ? "mt-7 md:mt-6 pt-4 border-t-2 border-dashed border-[var(--border-subtle)]" : "mt-6 md:mt-0 pt-4 md:pt-0 border-t-2 md:border-t-0 lg:border-t-2 lg:pt-4 lg:mt-6 border-dashed border-[var(--border-subtle)]"}`}>
-            <div class="flex items-center justify-center mb-4">
-              <span class="dymo-label bg-[var(--stamp-red)] text-white text-[10px]">
-                DISPATCH // REACH ME
+          <div class={`w-full ${hasQuickInfo ? "mt-5 pt-5 border-t border-[var(--border-subtle)]" : ""}`}>
+            <div class="flex items-center justify-between mb-3 px-1">
+              <span class="text-xs font-semibold text-[var(--muted-text-color)]">
+                Connect
               </span>
             </div>
 
@@ -226,22 +217,22 @@ const showToggle = configTheme !== "dark" && configTheme !== "light";
                     href={safeUrl}
                     target={safeUrl.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    class="flex justify-between items-center p-2.5 bg-[var(--card-note-color)] hover:bg-[var(--card-kraft-color)] border border-[var(--border-color)] rounded-xl transition-all duration-200 group hover:translate-x-1 shadow-sm"
+                    class="flex justify-between items-center p-2.5 bg-[var(--card-raised-color)] hover:bg-[var(--card-bg-color)] border border-[var(--border-color)] rounded-lg transition-colors group shadow-sm"
                   >
                     <div class="flex items-center gap-2.5">
-                      <span class="w-7 h-7 rounded-lg bg-[var(--card-bg-color)] border border-[var(--border-color)] flex items-center justify-center text-sm group-hover:rotate-6 transition-transform shadow-sm">
+                      <span class="w-6 h-6 rounded-md bg-[var(--card-bg-color)] border border-[var(--border-color)] flex items-center justify-center text-xs">
                         <SocialIcon
                           platform={social.platform}
                           icon={social.icon}
                           iconUrl={social.iconUrl}
-                          className="w-4 h-4"
+                          className="w-3.5 h-3.5"
                         />
                       </span>
-                      <span class="font-bold text-[var(--text-color)]">
+                      <span class="font-medium text-[var(--text-color)]">
                         {social.platform}
                       </span>
                     </div>
-                    <span class="collage-mono text-[11px] text-[var(--secondary-text-color)] group-hover:text-[var(--link-color)] transition-colors truncate max-w-[120px] md:max-w-[180px] lg:max-w-[120px]">
+                    <span class="font-mono text-[11px] text-[var(--muted-text-color)] group-hover:text-[var(--link-color)] transition-colors truncate max-w-[120px] md:max-w-[180px] lg:max-w-[120px]">
                       {username}
                     </span>
                   </a>
@@ -251,19 +242,19 @@ const showToggle = configTheme !== "dark" && configTheme !== "light";
               {email && (
                 <a
                   href={`mailto:${email}`}
-                  class="flex justify-between items-center p-2.5 bg-[var(--card-note-color)] hover:bg-[var(--card-kraft-color)] border border-[var(--border-color)] rounded-xl transition-all duration-200 group hover:translate-x-1 shadow-sm"
+                  class="flex justify-between items-center p-2.5 bg-[var(--card-raised-color)] hover:bg-[var(--card-bg-color)] border border-[var(--border-color)] rounded-lg transition-colors group shadow-sm"
                 >
                   <div class="flex items-center gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-[var(--card-bg-color)] border border-[var(--border-color)] flex items-center justify-center text-sm text-[var(--stamp-red)] group-hover:rotate-6 transition-transform shadow-sm">
-                      <svg class="w-4 h-4 text-[var(--stamp-red)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <span class="w-6 h-6 rounded-md bg-[var(--card-bg-color)] border border-[var(--border-color)] flex items-center justify-center text-xs text-[var(--link-color)]">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                       </svg>
                     </span>
-                    <span class="font-bold text-[var(--text-color)]">
+                    <span class="font-medium text-[var(--text-color)]">
                       Email
                     </span>
                   </div>
-                  <span class="collage-mono text-[11px] text-[var(--secondary-text-color)] group-hover:text-[var(--link-color)] transition-colors truncate max-w-[120px] md:max-w-[180px] lg:max-w-[120px]">
+                  <span class="font-mono text-[11px] text-[var(--muted-text-color)] group-hover:text-[var(--link-color)] transition-colors truncate max-w-[120px] md:max-w-[180px] lg:max-w-[120px]">
                     {email}
                   </span>
                 </a>
