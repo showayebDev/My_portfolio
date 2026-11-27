@@ -127,7 +127,7 @@ export const Profile = {
               label: 'All Projects Page Order (Drag & drop for /project page)',
               admin: {
                 description:
-                  'Select and drag-and-drop projects to set your custom display order on the /project page. Any remaining projects not added here will automatically appear after them, ordered newest first.',
+                  'Select and drag-and-drop projects to set your custom display order on the /project page. Projects not listed here (or in Homepage Featured Projects) are hidden from the public API and /project page when ordering is configured.',
               },
             },
           ],
