@@ -103,6 +103,30 @@ export const Profile = {
                 },
               ],
             },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'cv',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'CV / Resume Upload',
+                  admin: {
+                    description:
+                      'Upload your CV/Resume (PDF, DOC, DOCX). When uploaded, a Download CV button appears on the portfolio.',
+                  },
+                },
+                {
+                  name: 'cvUrl',
+                  type: 'text',
+                  label: 'CV / Resume Fallback URL',
+                  admin: {
+                    description:
+                      'Optional external CV URL if not using the media upload above.',
+                  },
+                },
+              ],
+            },
           ],
         },
         {

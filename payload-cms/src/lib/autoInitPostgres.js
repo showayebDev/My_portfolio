@@ -239,6 +239,8 @@ CREATE TABLE IF NOT EXISTS "profile" (
   "experience" varchar,
   "avatar_id" integer,
   "avatar_url" varchar,
+  "cv_id" integer,
+  "cv_url" varchar,
   "email" varchar,
   "site_title" varchar DEFAULT 'Portfolio',
   "site_description" varchar DEFAULT 'Welcome to my portfolio! Discover my skills, projects, and work.',
@@ -338,6 +340,10 @@ DO $$ BEGIN
 EXCEPTION WHEN duplicate_object THEN null; END $$;
 
 DO $$ BEGIN
+  ALTER TABLE "profile" ADD CONSTRAINT "profile_cv_id_media_id_fk" FOREIGN KEY ("cv_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN null; END $$;
+
+DO $$ BEGIN
   ALTER TABLE "profile_rels" ADD CONSTRAINT "profile_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."profile"("id") ON DELETE cascade ON UPDATE no action;
 EXCEPTION WHEN duplicate_object THEN null; END $$;
 
@@ -402,6 +408,7 @@ CREATE INDEX IF NOT EXISTS "profile_socials_order_idx" ON "profile_socials" USIN
 CREATE INDEX IF NOT EXISTS "profile_socials_parent_id_idx" ON "profile_socials" USING btree ("_parent_id");
 CREATE INDEX IF NOT EXISTS "profile_socials_icon_idx" ON "profile_socials" USING btree ("icon_id");
 CREATE INDEX IF NOT EXISTS "profile_avatar_idx" ON "profile" USING btree ("avatar_id");
+CREATE INDEX IF NOT EXISTS "profile_cv_idx" ON "profile" USING btree ("cv_id");
 CREATE INDEX IF NOT EXISTS "profile_rels_order_idx" ON "profile_rels" USING btree ("order");
 CREATE INDEX IF NOT EXISTS "profile_rels_parent_idx" ON "profile_rels" USING btree ("parent_id");
 CREATE INDEX IF NOT EXISTS "profile_rels_path_idx" ON "profile_rels" USING btree ("path");
@@ -544,6 +551,12 @@ export async function ensurePostgresSchema(connectionString) {
         DO $$ BEGIN ALTER TYPE "public"."enum_profile_transition" ADD VALUE IF NOT EXISTS 'flip'; EXCEPTION WHEN duplicate_object THEN null; END $$;
         DO $$ BEGIN ALTER TYPE "public"."enum_profile_transition" ADD VALUE IF NOT EXISTS 'top-loader'; EXCEPTION WHEN duplicate_object THEN null; END $$;
         ALTER TABLE "profile" ADD COLUMN IF NOT EXISTS "transition" "enum_profile_transition" DEFAULT 'fade';
+        ALTER TABLE "profile" ADD COLUMN IF NOT EXISTS "cv_id" integer;
+        ALTER TABLE "profile" ADD COLUMN IF NOT EXISTS "cv_url" varchar;
+        DO $$ BEGIN
+          ALTER TABLE "profile" ADD CONSTRAINT "profile_cv_id_media_id_fk" FOREIGN KEY ("cv_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
+        EXCEPTION WHEN duplicate_object THEN null; END $$;
+        CREATE INDEX IF NOT EXISTS "profile_cv_idx" ON "profile" USING btree ("cv_id");
       `).catch(() => {})
     }
   } catch (err) {

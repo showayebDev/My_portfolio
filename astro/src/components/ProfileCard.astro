@@ -35,6 +35,15 @@ const avatarSrc = (typeof profile.avatar === "object" && profile.avatar?.url)
   ? profile.avatar.url
   : profile.avatarUrl || null;
 
+const rawCvSrc = (typeof profile.cv === "object" && profile.cv?.url)
+  ? profile.cv.url
+  : (typeof profile.cv === "string" ? profile.cv : (profile.cvUrl || ""));
+const trimmedCvSrc = typeof rawCvSrc === "string" ? rawCvSrc.trim() : "";
+const isSafeCvUrl = Boolean(trimmedCvSrc) && (/^https?:\/\//i.test(trimmedCvSrc) || trimmedCvSrc.startsWith("/"));
+const cvSrc = isSafeCvUrl ? trimmedCvSrc : null;
+const cvFilename = (typeof profile.cv === "object" && profile.cv?.filename) ? profile.cv.filename : undefined;
+const isExternalCv = Boolean(cvSrc && /^https?:\/\//i.test(cvSrc));
+
 const email = profile.email || "";
 const socials = Array.isArray(profile.socials) ? profile.socials : [];
 const hasQuickInfo = Boolean((showJob && job) || (showLocation && location) || (showExperience && experience));
@@ -143,6 +152,22 @@ const showToggle = configTheme !== "dark" && configTheme !== "light";
               {bio}
             </p>
           </div>
+        )}
+
+        <!-- Download CV Button -->
+        {cvSrc && (
+          <a
+            href={cvSrc}
+            download={!isExternalCv ? (cvFilename || "CV") : undefined}
+            target={isExternalCv ? "_blank" : undefined}
+            rel={isExternalCv ? "noopener noreferrer" : undefined}
+            class="btn-clean btn-clean-primary w-full mt-4 py-2.5"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Download CV</span>
+          </a>
         )}
       </div>
 

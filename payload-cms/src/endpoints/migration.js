@@ -1290,6 +1290,8 @@ export async function executeDumpImport(targetPayload, dump) {
       const p = globals.profile
       const rawAvatarId = typeof p.avatar === 'object' && p.avatar !== null ? p.avatar?.id || p.avatar?._id : p.avatar
       const mappedAvatar = rawAvatarId && idMap.media[rawAvatarId] ? idMap.media[rawAvatarId] : undefined
+      const rawCvId = typeof p.cv === 'object' && p.cv !== null ? p.cv?.id || p.cv?._id : p.cv
+      const mappedCv = rawCvId && idMap.media[rawCvId] ? idMap.media[rawCvId] : undefined
 
       const cleanProfileData = { ...p }
       delete cleanProfileData.id
@@ -1301,6 +1303,12 @@ export async function executeDumpImport(targetPayload, dump) {
         cleanProfileData.avatar = mappedAvatar
       } else {
         delete cleanProfileData.avatar
+      }
+
+      if (mappedCv) {
+        cleanProfileData.cv = mappedCv
+      } else {
+        delete cleanProfileData.cv
       }
 
       // Map featuredProjects (hasMany relationship)

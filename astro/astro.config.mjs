@@ -73,15 +73,15 @@ function localMediaIntegration() {
               let html = fs.readFileSync(fullPath, "utf-8");
               let changed = false;
 
-              // Pattern 1: pub-*.r2.dev/(projects|icons|media)/...
-              const r2Regex = /https:\/\/[a-zA-Z0-9-]+\.r2\.dev\/(projects|icons|media)\/([^\s"'<>?#]+)/g;
+              // Pattern 1: pub-*.r2.dev/(projects|icons|profile|media)/...
+              const r2Regex = /https:\/\/[a-zA-Z0-9-]+\.r2\.dev\/(projects|icons|profile|media)\/([^\s"'<>?#]+)/g;
               if (r2Regex.test(html)) {
                 html = html.replace(r2Regex, "/$1/$2");
                 changed = true;
               }
 
-              // Pattern 2: /my-portfolio/(projects|icons|media)/...
-              const payloadRegex = /https?:\/\/[^\s"'<>]+\/my-portfolio\/(projects|icons|media)\/([^\s"'<>?#]+)/g;
+              // Pattern 2: /my-portfolio/(projects|icons|profile|media)/...
+              const payloadRegex = /https?:\/\/[^\s"'<>]+\/my-portfolio\/(projects|icons|profile|media)\/([^\s"'<>?#]+)/g;
               if (payloadRegex.test(html)) {
                 html = html.replace(payloadRegex, "/$1/$2");
                 changed = true;

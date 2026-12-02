@@ -513,6 +513,14 @@ export interface Profile {
   avatar?: (number | null) | Media;
   avatarUrl?: string | null;
   /**
+   * Upload your CV/Resume (PDF, DOC, DOCX). When uploaded, a Download CV button appears on the portfolio.
+   */
+  cv?: (number | null) | Media;
+  /**
+   * Optional external CV URL if not using the media upload above.
+   */
+  cvUrl?: string | null;
+  /**
    * Select and drag-and-drop the projects you want displayed on the HOMEPAGE in your exact desired order. If left empty, all published projects will be displayed automatically.
    */
   featuredProjects?: (number | Project)[] | null;
@@ -606,6 +614,8 @@ export interface ProfileSelect<T extends boolean = true> {
   experience?: T;
   avatar?: T;
   avatarUrl?: T;
+  cv?: T;
+  cvUrl?: T;
   featuredProjects?: T;
   allProjectsOrder?: T;
   skillsOrder?: T;

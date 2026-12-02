@@ -24,6 +24,16 @@ export function normalizeMediaUrl(url) {
   return resolveLocalMedia(url);
 }
 
+function isLocalizableMediaUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (trimmed.startsWith('/my-portfolio/')) return true;
+  if (/^https?:\/\/[a-z0-9-]+\.r2\.dev\//i.test(trimmed)) return true;
+  if (INTERNAL_URL && trimmed.startsWith(INTERNAL_URL)) return true;
+  if (PUBLIC_URL && trimmed.startsWith(PUBLIC_URL)) return true;
+  return false;
+}
+
 export async function sanitizeDocMediaAsync(doc) {
   if (!doc || typeof doc !== 'object') return doc;
   const clone = { ...doc };
@@ -40,6 +50,14 @@ export async function sanitizeDocMediaAsync(doc) {
   }
   if (clone.avatar && typeof clone.avatar === 'object' && clone.avatar.url) {
     clone.avatar.url = await normalizeMediaUrlAsync(clone.avatar.url);
+  }
+  if (clone.cv && typeof clone.cv === 'object' && clone.cv.url) {
+    clone.cv = { ...clone.cv, url: await normalizeMediaUrlAsync(clone.cv.url) };
+  } else if (typeof clone.cv === 'string') {
+    clone.cv = await normalizeMediaUrlAsync(clone.cv);
+  }
+  if (clone.cvUrl && typeof clone.cvUrl === 'string' && isLocalizableMediaUrl(clone.cvUrl)) {
+    clone.cvUrl = await normalizeMediaUrlAsync(clone.cvUrl);
   }
   if (clone.icon && typeof clone.icon === 'object' && clone.icon.url) {
     clone.icon.url = await normalizeMediaUrlAsync(clone.icon.url);
@@ -83,6 +101,14 @@ export function sanitizeDocMedia(doc) {
   }
   if (clone.avatar && typeof clone.avatar === 'object' && clone.avatar.url) {
     clone.avatar.url = normalizeMediaUrl(clone.avatar.url);
+  }
+  if (clone.cv && typeof clone.cv === 'object' && clone.cv.url) {
+    clone.cv = { ...clone.cv, url: normalizeMediaUrl(clone.cv.url) };
+  } else if (typeof clone.cv === 'string') {
+    clone.cv = normalizeMediaUrl(clone.cv);
+  }
+  if (clone.cvUrl && typeof clone.cvUrl === 'string' && isLocalizableMediaUrl(clone.cvUrl)) {
+    clone.cvUrl = normalizeMediaUrl(clone.cvUrl);
   }
   if (clone.icon && typeof clone.icon === 'object' && clone.icon.url) {
     clone.icon.url = normalizeMediaUrl(clone.icon.url);
