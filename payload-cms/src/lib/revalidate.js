@@ -28,8 +28,8 @@ export const revalidateAll = async () => {
     // If called outside of a Next request context
   }
 
-  // Automatically trigger Astro rebuild or remote webhook
-  triggerAstroRebuild('all collections/globals')
+  // Automatically trigger Astro rebuild or remote webhook (awaited for serverless reliability)
+  await triggerAstroRebuild('all collections/globals')
 }
 
 /**
@@ -49,8 +49,8 @@ export const revalidateProject = async (slug) => {
     // Ignore outside request context
   }
 
-  // Automatically trigger Astro rebuild or remote webhook
-  triggerAstroRebuild(slug ? `project: ${slug}` : 'projects')
+  // Automatically trigger Astro rebuild or remote webhook (awaited for serverless reliability)
+  await triggerAstroRebuild(slug ? `project: ${slug}` : 'projects')
 }
 
 /**

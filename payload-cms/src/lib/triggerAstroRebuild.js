@@ -5,35 +5,36 @@ import fs from 'fs';
 let isRebuilding = false;
 let queuedRebuild = false;
 
-let webhookTimeout = null;
-
 /**
  * Triggers an Astro SSG rebuild either via remote webhook (Cloudflare Workers/Pages, Vercel, Netlify)
  * or by executing a local background build of the astro directory.
- * Includes debouncing and queueing so rapid edits don't trigger overlapping builds.
+ * Remote webhooks are awaited directly so serverless platforms (like Vercel) do not freeze
+ * the function before the POST request completes.
  */
 export async function triggerAstroRebuild(reason = 'content updated') {
-  const webhookUrl =
+  const webhookUrl = (
     process.env.CLOUDFLARE_DEPLOY_HOOK_URL ||
-    process.env.ASTRO_REBUILD_WEBHOOK_URL;
+    process.env.ASTRO_REBUILD_WEBHOOK_URL ||
+    ''
+  ).trim();
 
-  // 1. If remote deploy hook URL is defined, send POST to trigger remote CI/CD
+  // 1. If remote deploy hook URL is defined, send POST immediately and await completion
   if (webhookUrl) {
-    if (webhookTimeout) clearTimeout(webhookTimeout);
-    webhookTimeout = setTimeout(async () => {
-      try {
-        console.log(`[Payload Webhook] 🚀 Triggering Cloudflare deploy hook (${reason})...`);
-        const res = await fetch(webhookUrl, { method: 'POST' });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok) {
-          console.log(`[Payload Webhook] ✅ Cloudflare rebuild triggered successfully! HTTP ${res.status}:`, data);
-        } else {
-          console.warn(`[Payload Webhook] ⚠️ Cloudflare deploy hook HTTP ${res.status}:`, data);
-        }
-      } catch (err) {
-        console.warn('[Payload Webhook] ⚠️ Cloudflare deploy hook call failed:', err?.message || err);
+    try {
+      console.log(`[Payload Webhook] 🚀 Triggering Cloudflare deploy hook (${reason})...`);
+      const res = await fetch(webhookUrl, {
+        method: 'POST',
+        signal: AbortSignal.timeout(5000),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        console.log(`[Payload Webhook] ✅ Cloudflare rebuild triggered successfully! HTTP ${res.status}:`, data);
+      } else {
+        console.warn(`[Payload Webhook] ⚠️ Cloudflare deploy hook HTTP ${res.status}:`, data);
       }
-    }, 1500);
+    } catch (err) {
+      console.warn('[Payload Webhook] ⚠️ Cloudflare deploy hook call failed:', err?.message || err);
+    }
     return;
   }
 
