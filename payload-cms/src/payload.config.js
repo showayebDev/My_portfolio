@@ -327,6 +327,8 @@ export default buildConfig({
         forcePathStyle: (process.env.S3_ENDPOINT || process.env.R2_ENDPOINT)
           ? process.env.S3_FORCE_PATH_STYLE !== 'false'
           : process.env.S3_FORCE_PATH_STYLE === 'true',
+        requestChecksumCalculation: 'WHEN_REQUIRED',
+        responseChecksumValidation: 'WHEN_REQUIRED',
       },
     }),
     s3ClientUploadCustomizer(),
