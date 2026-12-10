@@ -142,13 +142,32 @@
       hide: hide
     };
 
-    // 1. Astro View Transitions Events
-    document.addEventListener('astro:before-preparation', function() {
+    // Ensure any stale navigation flags from older versions are cleared
+    try {
+      sessionStorage.removeItem('top_loader_pending');
+    } catch (_) {}
+
+    // Astro View Transitions Lifecycle Events
+    // Only show loading bar when navigating to a different page within this website
+    document.addEventListener('astro:before-preparation', function(e) {
+      if (!e || !e.to || !e.from) return;
+      // Never trigger on cross-origin / external navigation
+      if (e.to.origin !== window.location.origin) return;
+      // Never trigger if staying on the same URL (e.g. hash anchor links on same page)
+      if (e.to.pathname === e.from.pathname && e.to.search === e.from.search) return;
+
       start();
+
+      // If transition is aborted, hide immediately
+      if (e.signal) {
+        e.signal.addEventListener('abort', function() {
+          hide();
+        }, { once: true });
+      }
     });
 
     document.addEventListener('astro:before-swap', function() {
-      if (currentProgress < 85) {
+      if (isRunning && currentProgress < 85) {
         setProgress(88);
       }
     });
@@ -159,62 +178,16 @@
       }
     });
 
-    // 2. Intercept internal link clicks for instant 0ms visual feedback
-    document.addEventListener('click', function(e) {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) {
-        return;
-      }
-
-      var target = e.target;
-      while (target && target.tagName !== 'A') {
-        target = target.parentElement;
-      }
-
-      if (!target || target.tagName !== 'A') return;
-
-      var href = target.getAttribute('href');
-      var targetAttr = target.getAttribute('target');
-
-      if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('tel:') || targetAttr === '_blank') {
-        return;
-      }
-
-      try {
-        var url = new URL(target.href, window.location.href);
-        if (url.origin === window.location.origin) {
-          if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) {
-            return;
-          }
-          start();
-          try {
-            sessionStorage.setItem('top_loader_pending', '1');
-          } catch (_) {}
-        }
-      } catch (_) {}
-    }, true);
-
-    // 3. Fallback for beforeunload (e.g. form submit, browser back/forward, or full reload)
-    window.addEventListener('beforeunload', function() {
-      start();
-      try {
-        sessionStorage.setItem('top_loader_pending', '1');
-      } catch (_) {}
-    });
-
-    // 4. Handle initial load or page reload with pending navigation
-    try {
-      if (sessionStorage.getItem('top_loader_pending') === '1') {
-        sessionStorage.removeItem('top_loader_pending');
-        start();
-        setTimeout(function() {
-          done();
-        }, 120);
-      }
-    } catch (_) {}
-
-    // 5. Restore from bfcache (back-forward cache)
+    // Restore from bfcache (back-forward cache)
     window.addEventListener('pageshow', function(e) {
       if (e.persisted) {
+        hide();
+      }
+    });
+
+    // Hide if tab/page visibility changes or is hidden
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden' && isRunning) {
         hide();
       }
     });

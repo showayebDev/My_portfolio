@@ -32,3 +32,4 @@ Thumbs.db
 graphify-out/
 .vercel
 .env*
+.openidea/

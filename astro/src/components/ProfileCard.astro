@@ -158,9 +158,11 @@ const showToggle = configTheme !== "dark" && configTheme !== "light";
         {cvSrc && (
           <a
             href={cvSrc}
-            download={!isExternalCv ? (cvFilename || "CV") : undefined}
+            download={cvFilename || "CV"}
             target={isExternalCv ? "_blank" : undefined}
             rel={isExternalCv ? "noopener noreferrer" : undefined}
+            data-astro-reload
+            onclick="if (window.__topLoader) window.__topLoader.hide();"
             class="inline-flex items-center justify-center gap-1.5 mt-3.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-color)] bg-[var(--card-raised-color)] hover:bg-[var(--btn-1-bg-hover)] border border-[var(--border-color)] transition-colors shadow-sm group"
           >
             <svg class="w-3.5 h-3.5 shrink-0 text-[var(--link-color)] group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">

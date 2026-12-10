@@ -27,12 +27,16 @@ if (lower.includes("github") || lower.includes("repo") || lower.includes("source
 const rawLink = (link || "").trim();
 const isSafeLink = !rawLink || /^https?:\/\/|^mailto:|^tel:|^#|^\//i.test(rawLink);
 const safeHref = isSafeLink ? (rawLink || "#") : "#";
+const isDownload = iconType === "download";
 ---
 
 <a
   href={safeHref}
   target={safeHref.startsWith("http") ? "_blank" : undefined}
   rel="noopener noreferrer"
+  download={isDownload ? "" : undefined}
+  data-astro-reload={isDownload ? "" : undefined}
+  onclick={isDownload ? "if (window.__topLoader) window.__topLoader.hide();" : undefined}
   class={`inline-flex items-center justify-center gap-1.5 ${className}`}
 >
   {iconType === "github" && (
